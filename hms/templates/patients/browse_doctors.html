@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2>Browse Doctors</h2>
+        
+        <div class="row mt-4">
+            {% if doctors %}
+                {% for doctor in doctors %}
+                <div class="col-md-4 mb-3">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Dr. {{ doctor.username }}</h5>
+                            <p class="card-text">Specialist Doctor</p>
+                            <a href="{% url 'patients:doctor_availability' doctor.id %}" class="btn btn-primary">View Availability</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="col-12">
+                    <p>No doctors available at the moment.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

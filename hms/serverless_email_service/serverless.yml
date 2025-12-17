@@ -1,0 +1,27 @@
+service: hms-email-service
+
+provider:
+  name: aws
+  runtime: python3.13
+  environment:
+    SMTP_HOST: smtp.gmail.com
+    SMTP_PORT: 587
+    SMTP_USER: innocensaqib@gmail.com   # your@gmail.com
+    SMTP_PASS: byvj zwga okxo lsul   # Gmail app password
+    FROM_EMAIL: innocensaqib@gmail.com # e.g. "no-reply@mini-hms.local"
+
+functions:
+  sendEmail:
+    handler: handler.send_email
+    events:
+      - http:
+          path: send
+          method: any
+          cors: true
+
+plugins:
+  - serverless-offline
+
+custom:
+  serverless-offline:
+    httpPort: 3000

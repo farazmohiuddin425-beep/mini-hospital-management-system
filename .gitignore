@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+
+# Django
+db.sqlite3
+*.log
+
+# Virtual Environments
+venv/
+.venv/
+
+# Node
+node_modules/
+
+# Environment variables
+.env
+
+# Archives
+*.zip
+
+# VS Code
+.vscode/

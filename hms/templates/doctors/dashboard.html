@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2>Doctor Dashboard</h2>
+        <p>Welcome, Dr. {{ user.username }}!</p>
+        
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Your Upcoming Availability</h5>
+                    </div>
+                    <div class="card-body">
+                        {% if upcoming_slots %}
+                        <ul class="list-group">
+                            {% for slot in upcoming_slots %}
+                            <li class="list-group-item">
+                                {{ slot.date }} from {{ slot.start_time }} to {{ slot.end_time }}
+                                {% if slot.is_booked %}
+                                    <span class="badge bg-danger">Booked</span>
+                                {% else %}
+                                    <span class="badge bg-success">Available</span>
+                                {% endif %}
+                            </li>
+                            {% endfor %}
+                        </ul>
+                        {% else %}
+                        <p>No upcoming availability slots.</p>
+                        {% endif %}
+                        <!-- FIXED URL BELOW -->
+                        <a href="{% url 'doctors:manage_availability' %}" class="btn btn-primary mt-3">Manage Availability</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Recent Appointments</h5>
+                    </div>
+                    <div class="card-body">
+                        {% if recent_bookings %}
+                        <ul class="list-group">
+                            {% for booking in recent_bookings %}
+                            <li class="list-group-item">
+                                {{ booking.patient.username }} on {{ booking.slot.date }} 
+                                at {{ booking.slot.start_time }}
+                            </li>
+                            {% endfor %}
+                        </ul>
+                        {% else %}
+                        <p>No recent appointments.</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

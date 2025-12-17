@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2>Welcome to Hospital Management System</h2>
+        <p>Please select your role to continue:</p>
+        <div class="row mt-4">
+            <div class="col-md-6 mb-3">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Doctor</h5>
+                        <p class="card-text">Manage your availability and appointments</p>
+                        <a href="{% url 'doctors:doctor_dashboard' %}" class="btn btn-primary">Doctor Dashboard</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Patient</h5>
+                        <p class="card-text">Browse doctors and book appointments</p>
+                        <a href="{% url 'patients:patient_dashboard' %}" class="btn btn-primary">Patient Dashboard</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
